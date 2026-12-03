@@ -1,20 +1,19 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
-import { Button } from "@/components/ui/button"
+import { QueryClientProvider } from '@tanstack/react-query'
+import { RouterProvider } from 'react-router-dom'
 
-function App() {
-  const [count, setCount] = useState(0)
+import { queryClient } from '@/api/queryClient'
+import { router } from '@/router'
+import { ThemeProvider } from '@/shared/theme'
+import { TooltipProvider } from '@/shared/components/ui/tooltip'
 
+export default function App() {
   return (
-    <>
-   <div className="flex min-h-svh flex-col items-center justify-center">
-      <Button>Click me</Button>
-    </div>
-    </>
+    <ThemeProvider>
+      <QueryClientProvider client={queryClient}>
+        <TooltipProvider>
+          <RouterProvider router={router} />
+        </TooltipProvider>
+      </QueryClientProvider>
+    </ThemeProvider>
   )
 }
-
-export default App
