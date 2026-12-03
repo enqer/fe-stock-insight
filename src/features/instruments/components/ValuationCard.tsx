@@ -1,35 +1,19 @@
 import { useMemo, useState } from 'react'
 
-import type { ValuationMultiple, ValuationPoint } from '@/api/instruments/models'
+import type { ValuationMultiple } from '@/api/instruments/models'
 import { RangeTabs } from '@/shared/components/RangeTabs'
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/components/ui/card'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/components/ui/select'
 import { Skeleton } from '@/shared/components/ui/skeleton'
 import { formatDateLong } from '@/shared/lib/format'
-import { formatMultipleValue, VALUATION_MULTIPLE_LABEL } from '../config/valuationMultiples'
+import { formatMultipleValue, hasValue, VALUATION_MULTIPLE_LABEL } from '../config/valuationMultiples'
 import { useInstrumentValuation } from '../hooks/useInstrumentValuation'
-import { MAX_CHART_POINTS, PRICE_RANGES, pointsInPriceRange, type PriceRange } from '../utils/priceRange'
+import { CHART_RANGES, valuationPointsForChart, type ChartRange } from '../utils/chartRange'
 import { ValuationChart } from './ValuationChart'
-
-type PointWithValue = ValuationPoint & { value: number }
-
-const hasValue = (point: ValuationPoint): point is PointWithValue => point.value !== null
-
-function valuationPointsForChart(points: ValuationPoint[], range: PriceRange) {
-  const pointsInRange = pointsInPriceRange(points, range)
-  const samplingStep = Math.ceil(pointsInRange.length / MAX_CHART_POINTS)
-  if (samplingStep <= 1) return pointsInRange
-
-  const lastIndex = pointsInRange.length - 1
-  const valuePresenceDiffers = (i: number, neighbour: number) =>
-    neighbour >= 0 && neighbour <= lastIndex && hasValue(pointsInRange[i]) !== hasValue(pointsInRange[neighbour])
-  const valueAppearsOrDisappears = (i: number) => valuePresenceDiffers(i, i - 1) || valuePresenceDiffers(i, i + 1)
-  return pointsInRange.filter((_, i) => i % samplingStep === 0 || i === lastIndex || valueAppearsOrDisappears(i))
-}
 
 export function ValuationCard({ ticker }: { ticker: string }) {
   const [selectedMultiple, setSelectedMultiple] = useState<ValuationMultiple>()
-  const [range, setRange] = useState<PriceRange>('1R')
+  const [range, setRange] = useState<ChartRange>('1R')
   const { data: valuation, isPending, isError } = useInstrumentValuation(ticker, selectedMultiple)
   const visiblePoints = useMemo(() => valuationPointsForChart(valuation?.points ?? [], range), [valuation, range])
   const loadedMultiple = valuation?.multiple ?? undefined
@@ -50,7 +34,7 @@ export function ValuationCard({ ticker }: { ticker: string }) {
         <CardTitle>Wycena w czasie</CardTitle>
         <CardDescription>{description}</CardDescription>
         <CardAction className="flex flex-wrap items-center gap-2">
-          <RangeTabs ranges={PRICE_RANGES} value={range} onChange={setRange} />
+          <RangeTabs ranges={CHART_RANGES} value={range} onChange={setRange} />
           {valuation && loadedMultiple && (
             <Select value={selectedMultiple ?? loadedMultiple} onValueChange={selectMultiple}>
               <SelectTrigger className="w-44" aria-label="Wskaźnik wyceny">

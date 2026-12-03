@@ -1,5 +1,9 @@
-import type { ValuationMultiple } from '@/api/instruments/models'
+import type { ValuationMultiple, ValuationPoint } from '@/api/instruments/models'
 import { formatNumber } from '@/shared/lib/format'
+
+type PointWithValue = ValuationPoint & { value: number }
+
+export const hasValue = (point: ValuationPoint): point is PointWithValue => point.value !== null
 
 export const VALUATION_MULTIPLE_LABEL: Record<ValuationMultiple, string> = {
   PriceToEarnings: 'C/Z',
