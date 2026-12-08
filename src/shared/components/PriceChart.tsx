@@ -11,7 +11,17 @@ import { formatDateLong, formatUpToTwoDecimals, formatPrice } from '@/shared/lib
 
 const chartConfig = { close: { label: 'Kurs', color: 'var(--chart-1)' } } satisfies ChartConfig
 
-export function PriceChart({ data }: { data: PricePoint[] }) {
+type PriceChartProps = {
+  data: PricePoint[]
+  formatValue?: (value: number) => string
+  formatAxisValue?: (value: number) => string
+}
+
+export function PriceChart({
+  data,
+  formatValue = formatPrice,
+  formatAxisValue = formatUpToTwoDecimals,
+}: PriceChartProps) {
   const gradientId = `fill-price-${useId().replace(/:/g, '')}`
   const axis = dateAxis(data.map((x) => x.date))
 
@@ -21,13 +31,13 @@ export function PriceChart({ data }: { data: PricePoint[] }) {
         <AreaGradient id={gradientId} color="var(--color-close)" />
         <CartesianGrid vertical={false} />
         <XAxis dataKey="date" {...X_AXIS} ticks={axis.ticks} tickFormatter={axis.format} />
-        <YAxis {...Y_AXIS} domain={paddedDomain} tickFormatter={formatUpToTwoDecimals} />
+        <YAxis {...Y_AXIS} domain={paddedDomain} tickFormatter={formatAxisValue} />
         <ChartTooltip
           cursor={TOOLTIP_CURSOR}
           content={({ active, payload }) => {
             const point = payload?.[0]?.payload as PricePoint | undefined
             return active && point ? (
-              <ChartValueTooltip title={formatDateLong(point.date)} value={formatPrice(point.close)} />
+              <ChartValueTooltip title={formatDateLong(point.date)} value={formatValue(point.close)} />
             ) : null
           }}
         />

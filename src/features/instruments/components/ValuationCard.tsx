@@ -2,13 +2,14 @@ import { useMemo, useState } from 'react'
 
 import type { ValuationMultiple } from '@/api/instruments/models'
 import { RangeTabs } from '@/shared/components/RangeTabs'
+import { CHART_RANGES, type ChartRange } from '@/shared/lib/chartRange'
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/components/ui/card'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/components/ui/select'
 import { Skeleton } from '@/shared/components/ui/skeleton'
 import { formatDateLong } from '@/shared/lib/format'
 import { formatMultipleValue, hasValue, VALUATION_MULTIPLE_LABEL } from '../config/valuationMultiples'
 import { useInstrumentValuation } from '../hooks/useInstrumentValuation'
-import { CHART_RANGES, valuationPointsForChart, type ChartRange } from '../utils/chartRange'
+import { valuationPointsForChart } from '../utils/valuationChartPoints'
 import { ValuationChart } from './ValuationChart'
 
 export function ValuationCard({ ticker }: { ticker: string }) {

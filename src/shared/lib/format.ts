@@ -15,6 +15,10 @@ const priceFormat = numberFormat(2, 4)
 
 export const formatPrice = (value: number) => priceFormat.format(value)
 
+const rateFormat = numberFormat(2, 6)
+
+export const formatRate = (value: number) => rateFormat.format(value)
+
 const upToTwoDecimalsFormat = numberFormat(0, 2)
 
 export const formatUpToTwoDecimals = (value: number) => upToTwoDecimalsFormat.format(value)
@@ -43,6 +47,8 @@ const plnFormat = new Intl.NumberFormat(LOCALE, { style: 'currency', currency: '
 export const formatPln = (value: number) => plnFormat.format(value)
 
 export const formatSentenceCase = (text: string) => text.charAt(0) + text.slice(1).toLocaleLowerCase(LOCALE)
+
+export const formatCapitalized = (text: string) => text.charAt(0).toLocaleUpperCase(LOCALE) + text.slice(1)
 
 const dateShortFormat = new Intl.DateTimeFormat(LOCALE, { day: 'numeric', month: 'short', timeZone: 'UTC' })
 const dateLongFormat = new Intl.DateTimeFormat(LOCALE, {

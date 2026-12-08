@@ -2,7 +2,7 @@ import type { Instrument } from '@/api/instruments/models'
 import { StatCard } from '@/shared/components/StatCard'
 import { formatDateLong, formatNumber, orDash, formatPrice } from '@/shared/lib/format'
 import { changePercent } from '@/shared/lib/changePercent'
-import { useInstrumentPrices } from '../hooks/useInstrumentPrices'
+import { useInstrumentPrices } from '@/shared/hooks/useInstrumentPrices'
 import { volumeVsMonthAveragePercent } from '../utils/volumeVsMonthAveragePercent'
 
 export function InstrumentStats({ instrument }: { instrument: Instrument }) {

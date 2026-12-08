@@ -81,7 +81,11 @@ export const router = createBrowserRouter([
             handle: crumb('Gospodarka'),
             lazy: async () => ({ Component: (await import('@/features/macro')).EconomyPage }),
           },
-          { path: paths.macro.currencies, handle: crumb('Waluty'), element: placeholder },
+          {
+            path: paths.macro.currencies,
+            handle: crumb('Waluty'),
+            lazy: async () => ({ Component: (await import('@/features/currencies')).CurrenciesPage }),
+          },
           { path: paths.macro.commodities, handle: crumb('Surowce'), element: placeholder },
         ],
       },

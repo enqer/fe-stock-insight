@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom'
-import { ChevronsUpDown, Monitor, Moon, Sun, type LucideIcon } from 'lucide-react'
+import { useAuth } from 'react-oidc-context'
+import { ChevronsUpDown, LogOut, Monitor, Moon, Sun, type LucideIcon } from 'lucide-react'
 
 import { ACCOUNT_ITEMS } from '@/shared/config/nav'
-import { CURRENT_USER } from '@/shared/mocks/currentUser'
+import { useCurrentUser } from '@/shared/auth/useCurrentUser'
 import { useTheme, type Theme } from '@/shared/theme'
 import {
   DropdownMenu,
@@ -32,6 +33,8 @@ function menuSide(isMobile: boolean, sidebarState: 'expanded' | 'collapsed'): 'b
 export function NavUser() {
   const { isMobile, state } = useSidebar()
   const { theme, setTheme } = useTheme()
+  const auth = useAuth()
+  const user = useCurrentUser()
 
   return (
     <SidebarMenu>
@@ -41,11 +44,11 @@ export function NavUser() {
             render={<SidebarMenuButton size="lg" className="gap-2.5 p-1.5 data-popup-open:bg-sidebar-accent" />}
           >
             <span className="grid size-8 shrink-0 place-items-center rounded-full bg-sidebar-primary text-xs font-semibold text-sidebar-primary-foreground">
-              {CURRENT_USER.initials}
+              {user.initials}
             </span>
             <span className="grid min-w-0 flex-1 leading-4">
-              <b className="truncate text-[13px] font-semibold text-sidebar-accent-foreground">{CURRENT_USER.name}</b>
-              <small className="truncate text-xs text-sidebar-muted-foreground">{CURRENT_USER.plan}</small>
+              <b className="truncate text-[13px] font-semibold text-sidebar-accent-foreground">{user.name}</b>
+              <small className="truncate text-xs text-sidebar-muted-foreground">{user.email}</small>
             </span>
             <ChevronsUpDown className="ml-auto size-3.5! text-sidebar-muted-foreground" />
           </DropdownMenuTrigger>
@@ -58,8 +61,8 @@ export function NavUser() {
           >
             <DropdownMenuGroup>
               <DropdownMenuLabel className="px-2 pt-2 pb-1.5 text-xs font-normal">
-                <b className="block text-[13px] font-semibold text-foreground">{CURRENT_USER.name}</b>
-                {CURRENT_USER.email}
+                <b className="block text-[13px] font-semibold text-foreground">{user.name}</b>
+                {user.email}
               </DropdownMenuLabel>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
@@ -82,6 +85,13 @@ export function NavUser() {
                   </DropdownMenuRadioItem>
                 ))}
               </DropdownMenuRadioGroup>
+            </DropdownMenuGroup>
+            <DropdownMenuSeparator />
+            <DropdownMenuGroup>
+              <DropdownMenuItem onClick={() => void auth.signoutRedirect()}>
+                <LogOut />
+                Wyloguj się
+              </DropdownMenuItem>
             </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>

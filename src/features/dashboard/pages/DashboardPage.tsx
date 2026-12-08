@@ -5,7 +5,7 @@ import { PageHeader } from '@/shared/components/PageHeader'
 import { Alert, AlertDescription, AlertTitle } from '@/shared/components/ui/alert'
 import { Skeleton } from '@/shared/components/ui/skeleton'
 import { formatDateFull } from '@/shared/lib/format'
-import { CURRENT_USER } from '@/shared/mocks/currentUser'
+import { useCurrentUser } from '@/shared/auth/useCurrentUser'
 import { AllocationCard } from '../components/AllocationCard'
 import { HoldingsCard } from '../components/HoldingsCard'
 import { KpiCards } from '../components/KpiCards'
@@ -19,10 +19,11 @@ const twoToOneGridClass = 'grid gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]
 export function DashboardPage() {
   const { data: dashboard, isPending, isError } = useDashboard()
   const [today] = useState(() => new Date())
+  const user = useCurrentUser()
 
   return (
     <>
-      <PageHeader title={`Dzień dobry, ${CURRENT_USER.firstName}`} description={formatDateFull(today)} />
+      <PageHeader title={`Dzień dobry, ${user.name}`} description={formatDateFull(today)} />
 
       {isPending && <DashboardSkeleton />}
 

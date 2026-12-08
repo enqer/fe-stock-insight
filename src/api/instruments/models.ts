@@ -11,7 +11,7 @@ export type Company = {
   recentCloses: number[]
 }
 
-export type InstrumentKind = 'Stock' | 'Index'
+export type InstrumentKind = 'Stock' | 'Index' | 'Currency'
 
 export type Instrument = {
   id: string

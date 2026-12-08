@@ -1,15 +1,24 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 
 import { Delta } from '@/shared/components/Delta'
+import { PriceChart } from '@/shared/components/PriceChart'
+import { RangeTabs } from '@/shared/components/RangeTabs'
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/components/ui/card'
 import { Skeleton } from '@/shared/components/ui/skeleton'
-import { RangeTabs } from '@/shared/components/RangeTabs'
+import { useInstrumentPrices } from '@/shared/hooks/useInstrumentPrices'
 import { changePercent } from '@/shared/lib/changePercent'
-import { useInstrumentPrices } from '../hooks/useInstrumentPrices'
-import { CHART_RANGES, pricesForChart, type ChartRange } from '../utils/chartRange'
-import { PriceChart } from './PriceChart'
+import { CHART_RANGES, pricesForChart, type ChartRange } from '@/shared/lib/chartRange'
 
-export function PriceCard({ ticker }: { ticker: string }) {
+type PriceCardProps = {
+  ticker: string
+  title: ReactNode
+  description: string
+  formatValue?: (value: number) => string
+  formatAxisValue?: (value: number) => string
+  className?: string
+}
+
+export function PriceCard({ ticker, title, description, formatValue, formatAxisValue, className }: PriceCardProps) {
   const [range, setRange] = useState<ChartRange>('1R')
   const { data: prices, isPending, isError } = useInstrumentPrices(ticker)
   const visiblePrices = useMemo(() => pricesForChart(prices ?? [], range), [prices, range])
@@ -18,15 +27,15 @@ export function PriceCard({ ticker }: { ticker: string }) {
   const periodChangePercent = firstPoint && lastPoint ? changePercent(firstPoint.close, lastPoint.close) : undefined
 
   return (
-    <Card>
+    <Card className={className}>
       <CardHeader>
-        <CardTitle>Kurs</CardTitle>
+        <CardTitle>{title}</CardTitle>
         <CardDescription>
-          {periodChangePercent === undefined ? (
-            'Kursy dzienne zamknięcia'
-          ) : (
+          {description}
+          {periodChangePercent !== undefined && (
             <>
-              Zmiana w okresie <Delta value={periodChangePercent} />
+              {' · zmiana w okresie '}
+              <Delta value={periodChangePercent} />
             </>
           )}
         </CardDescription>
@@ -40,7 +49,9 @@ export function PriceCard({ ticker }: { ticker: string }) {
         {!isPending && !isError && visiblePrices.length === 0 && (
           <p className="text-sm text-muted-foreground">Brak kursów.</p>
         )}
-        {visiblePrices.length > 0 && <PriceChart data={visiblePrices} />}
+        {visiblePrices.length > 0 && (
+          <PriceChart data={visiblePrices} formatValue={formatValue} formatAxisValue={formatAxisValue} />
+        )}
       </CardContent>
     </Card>
   )

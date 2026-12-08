@@ -4,10 +4,10 @@ import { cn } from 'cn'
 
 import { isNotFound } from '@/api/client'
 import { PageHeader } from '@/shared/components/PageHeader'
+import { PriceCard } from '@/shared/components/PriceCard'
 import { Alert, AlertDescription, AlertTitle } from '@/shared/components/ui/alert'
 import { Skeleton } from '@/shared/components/ui/skeleton'
 import { InstrumentStats } from '../components/InstrumentStats'
-import { PriceCard } from '../components/PriceCard'
 import { StatementsSection } from '../components/StatementsSection'
 import { ValuationCard } from '../components/ValuationCard'
 import { useInstrument } from '../hooks/useInstrument'
@@ -45,7 +45,7 @@ export function InstrumentPage() {
       />
       <InstrumentStats instrument={instrument} />
       <div className={cn('mb-4 grid gap-4', instrument.financialProfile && 'xl:grid-cols-2')}>
-        <PriceCard ticker={instrument.ticker} />
+        <PriceCard ticker={instrument.ticker} title="Kurs" description="Kursy dzienne zamknięcia" />
         {instrument.financialProfile && <ValuationCard key={instrument.ticker} ticker={instrument.ticker} />}
       </div>
       {instrument.financialProfile && (
