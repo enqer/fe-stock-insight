@@ -2,11 +2,18 @@ import type { Company } from '@/api/instruments/models'
 import { createDataTableColumnHelper } from '@/shared/components/data-table'
 import { Sparkline } from '@/shared/components/Sparkline'
 import { TickerLink } from '@/shared/components/TickerLink'
+import { WatchButton } from '@/shared/components/WatchButton'
 import { formatNumber, formatPrice, formatSentenceCase, orDash } from '@/shared/lib/format'
 
 const helper = createDataTableColumnHelper<Company>()
 
 export const companyColumns = helper.columns([
+  helper.display({
+    id: 'watch',
+    header: '',
+    meta: { className: 'w-10' },
+    cell: (info) => <WatchButton ticker={info.row.original.ticker} />,
+  }),
   helper.accessor('ticker', {
     header: 'Ticker',
     meta: { className: 'font-mono font-semibold' },

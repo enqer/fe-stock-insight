@@ -5,6 +5,7 @@ import { cn } from 'cn'
 import { isNotFound } from '@/api/client'
 import { PageHeader } from '@/shared/components/PageHeader'
 import { PriceCard } from '@/shared/components/PriceCard'
+import { WatchButton } from '@/shared/components/WatchButton'
 import { Alert, AlertDescription, AlertTitle } from '@/shared/components/ui/alert'
 import { Skeleton } from '@/shared/components/ui/skeleton'
 import { InstrumentStats } from '../components/InstrumentStats'
@@ -42,6 +43,7 @@ export function InstrumentPage() {
         description={[instrument.ticker, instrument.isin, instrument.kind === 'Index' && 'Indeks']
           .filter(Boolean)
           .join(' · ')}
+        actions={instrument.kind === 'Stock' && <WatchButton ticker={instrument.ticker} />}
       />
       <InstrumentStats instrument={instrument} />
       <div className={cn('mb-4 grid gap-4', instrument.financialProfile && 'xl:grid-cols-2')}>

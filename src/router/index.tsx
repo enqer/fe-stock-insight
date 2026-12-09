@@ -70,7 +70,11 @@ export const router = createBrowserRouter([
             handle: crumb('Lista spółek'),
             lazy: async () => ({ Component: (await import('@/features/instruments')).CompaniesPage }),
           },
-          { path: paths.instruments.watchlist, handle: crumb('Obserwowane'), element: placeholder },
+          {
+            path: paths.instruments.watchlist,
+            handle: crumb('Obserwowane'),
+            lazy: async () => ({ Component: (await import('@/features/instruments')).WatchlistPage }),
+          },
           { path: paths.instruments.screener, handle: crumb('Screener'), element: placeholder },
           { path: paths.instruments.earningsCalendar, handle: crumb('Kalendarz wyników'), element: placeholder },
           {
