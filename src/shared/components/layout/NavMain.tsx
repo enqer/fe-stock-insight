@@ -3,7 +3,8 @@ import { Link, useLocation } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
 
 import { cn } from 'cn'
-import { NAV_GROUPS, type NavItem } from '@/shared/config/nav'
+import { NAV_GROUPS, withPortfolios, type NavItem } from '@/shared/config/nav'
+import { usePortfolios } from '@/shared/hooks/usePortfolios'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/shared/components/ui/collapsible'
 import {
   SidebarGroup,
@@ -115,8 +116,10 @@ function NavCollapsibleItem({ item, pathname }: { item: NavItem; pathname: strin
 
 export function NavMain() {
   const { pathname } = useLocation()
+  const { data: portfolios } = usePortfolios()
+  const groups = portfolios ? withPortfolios(NAV_GROUPS, portfolios) : NAV_GROUPS
 
-  return NAV_GROUPS.map((x) => (
+  return groups.map((x) => (
     <SidebarGroup key={x.label} className="px-2 py-1.5">
       <SidebarGroupLabel className="mx-0 mt-1 mb-1 h-6 text-[11px] font-medium tracking-[0.04em] text-sidebar-muted-foreground uppercase">
         {x.label}

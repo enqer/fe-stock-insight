@@ -1,0 +1,1 @@
+export const MAX_PORTFOLIO_NAME_LENGTH = 128

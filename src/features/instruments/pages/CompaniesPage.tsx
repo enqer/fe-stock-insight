@@ -6,7 +6,7 @@ import { paths } from '@/shared/config/paths'
 import { DataTable } from '@/shared/components/data-table'
 import { companyColumns } from '../components/companyColumns'
 import { SectorSelect } from '../components/SectorSelect'
-import { useCompanies } from '../hooks/useCompanies'
+import { useCompanies } from '@/shared/hooks/useCompanies'
 import { ALL_SECTORS, matchesSector, sectorGroups } from '../utils/sectorFilter'
 
 export function CompaniesPage() {

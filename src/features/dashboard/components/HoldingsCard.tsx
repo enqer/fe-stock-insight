@@ -24,7 +24,7 @@ export function HoldingsCard({ holdings }: { holdings: Holding[] }) {
     <Card>
       <CardHeader>
         <CardTitle>Twoje pozycje</CardTitle>
-        <CardDescription>Portfel główny + IKE + IKZE</CardDescription>
+        <CardDescription>Portfel główny</CardDescription>
         <CardAction>
           <Link to={paths.portfolios.root} className={buttonVariants({ variant: 'ghost', size: 'sm' })}>
             Wszystkie

@@ -23,6 +23,10 @@ const upToTwoDecimalsFormat = numberFormat(0, 2)
 
 export const formatUpToTwoDecimals = (value: number) => upToTwoDecimalsFormat.format(value)
 
+const quantityFormat = numberFormat(0, 6)
+
+export const formatQuantity = (value: number) => quantityFormat.format(value)
+
 export type Direction = 'up' | 'down' | 'flat'
 
 export function displayedDirection(value: number, fractionDigits: number): Direction {

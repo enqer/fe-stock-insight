@@ -12,7 +12,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 
-import { PORTFOLIOS } from '@/shared/mocks/portfolios'
+import type { PortfolioSummary } from '@/api/portfolios/models'
 import { paths } from './paths'
 
 type NavLink = {
@@ -26,7 +26,7 @@ export type NavItem = NavLink & {
   children?: NavLink[]
 }
 
-type NavGroup = {
+export type NavGroup = {
   label: string
   items: NavItem[]
 }
@@ -54,11 +54,7 @@ export const NAV_GROUPS: NavGroup[] = [
         title: 'Portfele',
         path: paths.portfolios.root,
         icon: Briefcase,
-        count: String(PORTFOLIOS.length),
-        children: [
-          ...PORTFOLIOS.map((x) => ({ title: x.name, path: paths.portfolios.detail(x.id) })),
-          { title: '+ Nowy portfel', path: paths.portfolios.create },
-        ],
+        children: [{ title: '+ Nowy portfel', path: paths.portfolios.create }],
       },
       {
         title: 'Portfel modelowy',
@@ -85,6 +81,27 @@ export const NAV_GROUPS: NavGroup[] = [
     ],
   },
 ]
+
+export function withPortfolios(groups: NavGroup[], portfolios: PortfolioSummary[]): NavGroup[] {
+  return groups.map((x) => ({
+    ...x,
+    items: x.items.map((y) =>
+      y.path === paths.portfolios.root
+        ? {
+            ...y,
+            count: String(portfolios.length),
+            children: [
+              ...portfolios.map((portfolio) => ({
+                title: portfolio.name,
+                path: paths.portfolios.detail(portfolio.id),
+              })),
+              ...(y.children ?? []),
+            ],
+          }
+        : y,
+    ),
+  }))
+}
 
 export const HELP_ITEM: NavItem = { title: 'Pomoc i metodyka', path: paths.help, icon: HelpCircle }
 

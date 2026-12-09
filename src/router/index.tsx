@@ -1,8 +1,7 @@
-import { Navigate, createBrowserRouter } from 'react-router-dom'
+import { Navigate, createBrowserRouter, type Params } from 'react-router-dom'
 
 import { paths } from '@/shared/config/paths'
-import { PORTFOLIOS, portfolioName } from '@/shared/mocks/portfolios'
-import type { RouteHandle } from '@/shared/types/route'
+import type { CrumbData, RouteHandle } from '@/shared/types/route'
 import { AppLayout } from '@/shared/components/layout/AppLayout'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { PlaceholderPage } from './pages/PlaceholderPage'
@@ -10,6 +9,9 @@ import { RouteErrorPage } from './pages/RouteErrorPage'
 
 const crumb = (value: RouteHandle['crumb']): RouteHandle => ({ crumb: value })
 const placeholder = <PlaceholderPage />
+
+const portfolioName = (params: Params, { portfolios }: CrumbData) =>
+  portfolios.find((x) => x.id === params.portfolioId)?.name ?? 'Portfel'
 
 export const router = createBrowserRouter([
   {
@@ -26,12 +28,19 @@ export const router = createBrowserRouter([
         path: paths.portfolios.root,
         handle: crumb('Portfele'),
         children: [
-          { index: true, element: <Navigate to={paths.portfolios.detail(PORTFOLIOS[0].id)} replace /> },
-          { path: paths.portfolios.create, handle: crumb('Nowy portfel'), element: placeholder },
+          {
+            index: true,
+            lazy: async () => ({ Component: (await import('@/features/portfolios')).PortfoliosPage }),
+          },
+          {
+            path: paths.portfolios.create,
+            handle: crumb('Nowy portfel'),
+            lazy: async () => ({ Component: (await import('@/features/portfolios')).CreatePortfolioPage }),
+          },
           {
             path: paths.portfolios.detail(':portfolioId'),
-            handle: crumb((params) => portfolioName(params.portfolioId)),
-            element: placeholder,
+            handle: crumb(portfolioName),
+            lazy: async () => ({ Component: (await import('@/features/portfolios')).PortfolioPage }),
           },
         ],
       },
