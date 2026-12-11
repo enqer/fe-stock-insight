@@ -1,5 +1,6 @@
 import {
   columnFilteringFeature,
+  columnVisibilityFeature,
   createColumnHelper,
   createFilteredRowModel,
   createPaginatedRowModel,
@@ -31,6 +32,7 @@ const polishSort = constructSortFn({
 export const dataTableFeatures = tableFeatures({
   rowSortingFeature,
   columnFilteringFeature,
+  columnVisibilityFeature,
   globalFilteringFeature,
   rowPaginationFeature,
   sortedRowModel: createSortedRowModel(),

@@ -5,12 +5,14 @@ export const NO_SECTOR = 'none'
 
 export type SectorGroup = { macroSector: string; sectors: string[] }
 
+type WithSector = Pick<Company, 'macroSector' | 'sector'>
+
 const byName = new Intl.Collator('pl').compare
 
 export const macroSectorValue = (macroSector: string) => `macro:${macroSector}`
 export const sectorValue = (macroSector: string, sector: string) => `sector:${macroSector}»${sector}`
 
-export function sectorGroups(companies: Company[]): SectorGroup[] {
+export function sectorGroups(companies: WithSector[]): SectorGroup[] {
   const groups = new Map<string, Set<string>>()
   for (const x of companies) {
     if (x.macroSector === null || x.sector === null) continue
@@ -23,7 +25,7 @@ export function sectorGroups(companies: Company[]): SectorGroup[] {
     .sort((x, y) => byName(x.macroSector, y.macroSector))
 }
 
-export function matchesSector(company: Company, filter: string): boolean {
+export function matchesSector(company: WithSector, filter: string): boolean {
   if (filter === ALL_SECTORS) return true
   if (company.macroSector === null || company.sector === null) return filter === NO_SECTOR
   return filter === macroSectorValue(company.macroSector) || filter === sectorValue(company.macroSector, company.sector)

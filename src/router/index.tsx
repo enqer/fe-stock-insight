@@ -75,7 +75,11 @@ export const router = createBrowserRouter([
             handle: crumb('Obserwowane'),
             lazy: async () => ({ Component: (await import('@/features/instruments')).WatchlistPage }),
           },
-          { path: paths.instruments.screener, handle: crumb('Screener'), element: placeholder },
+          {
+            path: paths.instruments.screener,
+            handle: crumb('Screener'),
+            lazy: async () => ({ Component: (await import('@/features/instruments')).ScreenerPage }),
+          },
           { path: paths.instruments.earningsCalendar, handle: crumb('Kalendarz wyników'), element: placeholder },
           {
             path: paths.instruments.detail(':ticker'),

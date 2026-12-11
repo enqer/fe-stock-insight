@@ -1,11 +1,20 @@
 import type { KeyboardEvent, ReactNode } from 'react'
-import { useTable, type Header, type RowData, type SortDirection, type SortingState } from '@tanstack/react-table'
+import {
+  functionalUpdate,
+  useTable,
+  type ColumnVisibilityState,
+  type Header,
+  type RowData,
+  type SortDirection,
+  type SortingState,
+} from '@tanstack/react-table'
 import { ArrowDown, ArrowUp, ArrowUpDown, Search } from 'lucide-react'
 import { cn } from 'cn'
 
 import { Button } from '@/shared/components/ui/button'
 import { Card } from '@/shared/components/ui/card'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/shared/components/ui/input-group'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/components/ui/select'
 import { Skeleton } from '@/shared/components/ui/skeleton'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/shared/components/ui/table'
 import { dataTableFeatures, type DataTableColumn, type DataTableColumnMeta } from './dataTableFeatures'
@@ -20,13 +29,19 @@ type DataTableProps<TData extends DataTableRow> = {
   emptyMessage: string
   searchPlaceholder: string
   initialSorting: SortingState
+  sorting?: SortingState
+  onSortingChange?: (sorting: SortingState) => void
+  search?: string
+  onSearchChange?: (search: string) => void
+  columnVisibility?: ColumnVisibilityState
   toolbar?: ReactNode
   onRowClick: (row: TData) => void
   selectedRowId?: string
 }
 
 const NO_ROWS: never[] = []
-const PAGE_SIZE = 25
+const ALL_COLUMNS_VISIBLE: ColumnVisibilityState = {}
+const PAGE_SIZES = [25, 50, 100]
 
 const ARIA_SORT: Record<SortDirection, 'ascending' | 'descending'> = { asc: 'ascending', desc: 'descending' }
 
@@ -38,6 +53,11 @@ export function DataTable<TData extends DataTableRow>({
   emptyMessage,
   searchPlaceholder,
   initialSorting,
+  sorting,
+  onSortingChange,
+  search,
+  onSearchChange,
+  columnVisibility = ALL_COLUMNS_VISIBLE,
   toolbar,
   onRowClick,
   selectedRowId,
@@ -47,13 +67,23 @@ export function DataTable<TData extends DataTableRow>({
     data: data ?? NO_ROWS,
     columns,
     getRowId: (row) => row.id,
-    initialState: { sorting: initialSorting, pagination: { pageIndex: 0, pageSize: PAGE_SIZE } },
+    initialState: { sorting: initialSorting, pagination: { pageIndex: 0, pageSize: PAGE_SIZES[0] } },
+    state: { columnVisibility, ...(sorting === undefined ? {} : { sorting }) },
+    ...(onSortingChange === undefined
+      ? {}
+      : { onSortingChange: (updater) => onSortingChange(functionalUpdate(updater, table.state.sorting)) }),
   })
 
   if (isLoading) return <Skeleton className="h-96 rounded-lg" />
-  if (errorMessage) return <Card className="p-5 text-destructive">{errorMessage}</Card>
+  if (errorMessage)
+    return (
+      <Card role="alert" className="p-5 text-destructive">
+        {errorMessage}
+      </Card>
+    )
 
   const rows = table.getRowModel().rows
+  const rowCount = table.getPrePaginatedRowModel().rows.length
   const pageCount = Math.max(table.getPageCount(), 1)
 
   const renderHeaderLabel = (header: Header<typeof dataTableFeatures, TData>) => {
@@ -80,10 +110,15 @@ export function DataTable<TData extends DataTableRow>({
       <div className="flex gap-2">
         <InputGroup className="max-w-xs">
           <InputGroupInput
+            name="search"
+            autoComplete="off"
+            spellCheck={false}
             aria-label={searchPlaceholder}
             placeholder={searchPlaceholder}
-            value={table.state.globalFilter ?? ''}
-            onChange={(event) => table.setGlobalFilter(event.target.value)}
+            value={search ?? table.state.globalFilter ?? ''}
+            onChange={(event) =>
+              onSearchChange ? onSearchChange(event.target.value) : table.setGlobalFilter(event.target.value)
+            }
           />
           <InputGroupAddon>
             <Search />
@@ -114,7 +149,10 @@ export function DataTable<TData extends DataTableRow>({
         <TableBody>
           {rows.length === 0 ? (
             <TableRow>
-              <TableCell colSpan={columns.length} className="h-24 text-center text-muted-foreground">
+              <TableCell
+                colSpan={table.getVisibleLeafColumns().length}
+                className="h-24 text-center text-muted-foreground"
+              >
                 {emptyMessage}
               </TableCell>
             </TableRow>
@@ -129,7 +167,7 @@ export function DataTable<TData extends DataTableRow>({
                 onClick={() => onRowClick(x.original)}
                 onKeyDown={(event) => openRowOnEnter(event, x.original)}
               >
-                {x.getAllCells().map((y) => (
+                {x.getVisibleCells().map((y) => (
                   <TableCell key={y.id} className={columnClass(y.column.columnDef.meta)}>
                     <table.FlexRender cell={y} />
                   </TableCell>
@@ -140,9 +178,26 @@ export function DataTable<TData extends DataTableRow>({
         </TableBody>
       </Table>
 
-      <div className="flex items-center justify-between px-2 pb-2 text-sm text-muted-foreground">
-        <span>Pozycji: {table.getPrePaginatedRowModel().rows.length}</span>
-        <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-2 pb-2 text-sm text-muted-foreground">
+        <span>Pozycji: {rowCount}</span>
+        <div className="flex flex-wrap items-center gap-2">
+          {rowCount > PAGE_SIZES[0] && (
+            <Select
+              value={table.state.pagination.pageSize}
+              onValueChange={(value) => table.setPageSize(value ?? PAGE_SIZES[0])}
+            >
+              <SelectTrigger size="sm" aria-label="Wierszy na stronie">
+                <SelectValue>{(value: number) => `${value} na stronie`}</SelectValue>
+              </SelectTrigger>
+              <SelectContent alignItemWithTrigger={false}>
+                {PAGE_SIZES.map((x) => (
+                  <SelectItem key={x} value={x}>
+                    {x} na stronie
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          )}
           <span>
             Strona {table.state.pagination.pageIndex + 1} z {pageCount}
           </span>
