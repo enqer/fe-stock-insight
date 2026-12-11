@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 
 import { addCashFlow } from '@/api/portfolios'
 import type { CashFlow } from '@/api/portfolios/models'
-import { portfolioQueryKey } from './usePortfolio'
+import { portfolioQueryKey } from '@/shared/hooks/usePortfolios'
 
 export function useAddCashFlow(portfolioId: string) {
   const queryClient = useQueryClient()

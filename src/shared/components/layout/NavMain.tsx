@@ -29,7 +29,7 @@ function ActiveMarker({ className }: { className?: string }) {
   )
 }
 
-export function NavLinkItem({ item, isActive }: { item: NavItem; isActive: boolean }) {
+function NavLinkItem({ item, isActive }: { item: NavItem; isActive: boolean }) {
   return (
     <SidebarMenuItem>
       {isActive && <ActiveMarker />}

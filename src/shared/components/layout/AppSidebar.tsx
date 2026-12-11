@@ -3,18 +3,16 @@ import { Link, useLocation } from 'react-router-dom'
 import { Compass } from 'lucide-react'
 
 import { APP } from '@/shared/config/app'
-import { HELP_ITEM } from '@/shared/config/nav'
 import { paths } from '@/shared/config/paths'
 import {
   Sidebar,
   SidebarContent,
   SidebarFooter,
   SidebarHeader,
-  SidebarMenu,
   SidebarRail,
   useSidebar,
 } from '@/shared/components/ui/sidebar'
-import { NavLinkItem, NavMain } from './NavMain'
+import { NavMain } from './NavMain'
 import { NavUser } from './NavUser'
 
 export function AppSidebar() {
@@ -51,9 +49,6 @@ export function AppSidebar() {
       </SidebarContent>
 
       <SidebarFooter className="gap-1 border-t border-sidebar-border p-2">
-        <SidebarMenu>
-          <NavLinkItem item={HELP_ITEM} isActive={pathname === HELP_ITEM.path} />
-        </SidebarMenu>
         <NavUser />
       </SidebarFooter>
 

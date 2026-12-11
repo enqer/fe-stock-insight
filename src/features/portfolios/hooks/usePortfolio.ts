@@ -1,9 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 
 import { fetchPortfolio } from '@/api/portfolios'
-import { PORTFOLIOS_QUERY_KEY } from '@/shared/hooks/usePortfolios'
-
-export const portfolioQueryKey = (portfolioId: string) => [...PORTFOLIOS_QUERY_KEY, portfolioId]
+import { portfolioQueryKey } from '@/shared/hooks/usePortfolios'
 
 export function usePortfolio(portfolioId: string) {
   return useQuery({

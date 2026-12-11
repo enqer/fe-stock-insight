@@ -1,4 +1,5 @@
-export const CHART_CLASS = 'aspect-auto w-full text-[11px] [&_.recharts-cartesian-axis-tick_text]:font-mono'
+export const CHART_CLASS =
+  'aspect-auto w-full text-[11px] [&_.recharts-cartesian-axis-tick-value]:fill-muted-foreground'
 
 export const CHART_MARGIN = { top: 8, right: 0, bottom: 0, left: 8 }
 

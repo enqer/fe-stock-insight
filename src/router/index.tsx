@@ -57,7 +57,11 @@ export const router = createBrowserRouter([
             handle: crumb('Backtest'),
             lazy: async () => ({ Component: (await import('@/features/backtest')).BacktestPage }),
           },
-          { path: paths.modelPortfolio.methodology, handle: crumb('Metodyka'), element: placeholder },
+          {
+            path: paths.modelPortfolio.methodology,
+            handle: crumb('Metodyka'),
+            lazy: async () => ({ Component: (await import('@/features/modelPortfolio')).MethodologyPage }),
+          },
         ],
       },
       {
@@ -106,7 +110,6 @@ export const router = createBrowserRouter([
           { path: paths.macro.commodities, handle: crumb('Surowce'), element: placeholder },
         ],
       },
-      { path: paths.help, handle: crumb('Pomoc i metodyka'), element: placeholder },
       {
         path: paths.account.root,
         handle: crumb('Konto'),

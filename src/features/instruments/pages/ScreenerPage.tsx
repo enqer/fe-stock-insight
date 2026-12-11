@@ -6,14 +6,14 @@ import { DataTable } from '@/shared/components/data-table'
 import { Button } from '@/shared/components/ui/button'
 import { Tabs, TabsList, TabsTrigger } from '@/shared/components/ui/tabs'
 import { paths } from '@/shared/config/paths'
+import { useScreenerVerdicts } from '@/shared/hooks/useScreenerVerdicts'
 import { useWatchlist } from '@/shared/hooks/useWatchlist'
 import { ScreenerFilterPanel, type VerdictsState } from '../components/ScreenerFilterPanel'
 import { screenerColumnVisibility, screenerColumns, type ScreenerRow } from '../components/screenerColumns'
 import { SCREENER_GROUPS, SCREENER_GROUP_LABEL, type ScreenerGroup } from '../config/screenerMetrics'
 import { SCREENER_PRESETS } from '../config/screenerPresets'
 import { useScreener } from '../hooks/useScreener'
-import { useScreenerVerdicts } from '../hooks/useScreenerVerdicts'
-import { matchesRanges, matchesSearch, type ScreenerFilters } from '../utils/screenerFilter'
+import { NO_FILTERS, matchesRanges, matchesSearch, type ScreenerFilters } from '../utils/screenerFilter'
 import {
   DEFAULT_SORTING,
   screenerSearchParams,
@@ -92,7 +92,13 @@ export function ScreenerPage() {
                   variant={isActive ? 'secondary' : 'outline'}
                   size="sm"
                   aria-pressed={isActive}
-                  onClick={() => changeUrlState({ filters: x.filters, sorting: x.sorting, search: '' })}
+                  onClick={() =>
+                    changeUrlState(
+                      isActive
+                        ? { filters: NO_FILTERS, sorting: DEFAULT_SORTING }
+                        : { filters: x.filters, sorting: x.sorting, search: '' },
+                    )
+                  }
                 >
                   {x.label}
                 </Button>

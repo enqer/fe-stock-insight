@@ -6,7 +6,7 @@ import { ChartContainer, ChartTooltip, type ChartConfig } from '@/shared/compone
 import { ACTIVE_DOT, CHART_CLASS, CHART_MARGIN, TOOLTIP_CURSOR, X_AXIS, Y_AXIS } from '@/shared/lib/chart'
 import { dateAxis } from '@/shared/lib/dateAxis'
 import { formatMonthYear, formatUpToTwoDecimals } from '@/shared/lib/format'
-import { formatMacroValue } from '../utils/formatMacroValue'
+import { formatMacroValue } from '@/shared/lib/formatMacroValue'
 
 const chartConfig = { value: { label: 'Wartość', color: 'var(--chart-1)' } } satisfies ChartConfig
 

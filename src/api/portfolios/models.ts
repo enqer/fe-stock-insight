@@ -8,9 +8,11 @@ export type PortfolioPosition = {
   ticker: string
   name: string
   quantity: number
+  cost: number
   priceDate: string | null
   close: number | null
   value: number | null
+  profit: number | null
 }
 
 export type TransactionKind = 'Deposit' | 'Withdrawal' | 'Buy' | 'Sell'

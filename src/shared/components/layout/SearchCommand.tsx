@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Search } from 'lucide-react'
+import { Building2, Search } from 'lucide-react'
 
-import { HELP_ITEM, NAV_GROUPS, type NavItem } from '@/shared/config/nav'
+import { NAV_GROUPS, type NavItem } from '@/shared/config/nav'
+import { paths } from '@/shared/config/paths'
+import { useCompanies } from '@/shared/hooks/useCompanies'
 import { shortcutLabel } from '@/shared/lib/shortcutLabel'
 import {
   Command,
@@ -21,10 +23,32 @@ function destinationsOf(item: NavItem): Destination[] {
   return item.children.map((x) => ({ ...x, icon: item.icon, section: item.title }))
 }
 
-const DESTINATIONS: Destination[] = [...NAV_GROUPS.flatMap((x) => x.items), HELP_ITEM].flatMap(destinationsOf)
+const DESTINATIONS: Destination[] = NAV_GROUPS.flatMap((x) => x.items).flatMap(destinationsOf)
+
+function CompanyResults({ onSelect }: { onSelect: (path: string) => void }) {
+  const { data: companies } = useCompanies()
+  if (!companies) return null
+
+  return (
+    <CommandGroup heading="Spółki">
+      {companies.map((x) => (
+        <CommandItem
+          key={x.ticker}
+          value={`${x.ticker} ${x.name}`}
+          onSelect={() => onSelect(paths.instruments.detail(x.ticker))}
+        >
+          <Building2 />
+          <span className="font-medium">{x.ticker}</span>
+          <span className="truncate text-muted-foreground">{x.name}</span>
+        </CommandItem>
+      ))}
+    </CommandGroup>
+  )
+}
 
 export function SearchCommand() {
   const [isOpen, setIsOpen] = useState(false)
+  const [query, setQuery] = useState('')
   const navigate = useNavigate()
 
   useEffect(() => {
@@ -38,8 +62,13 @@ export function SearchCommand() {
     return () => document.removeEventListener('keydown', onKeyDown)
   }, [])
 
+  const changeOpen = (open: boolean) => {
+    setIsOpen(open)
+    if (!open) setQuery('')
+  }
+
   const openDestination = (path: string) => {
-    setIsOpen(false)
+    changeOpen(false)
     navigate(path)
   }
 
@@ -47,24 +76,25 @@ export function SearchCommand() {
     <>
       <button
         type="button"
-        onClick={() => setIsOpen(true)}
+        onClick={() => changeOpen(true)}
         className="hidden h-9 w-[260px] items-center gap-2 overflow-hidden rounded-md border border-input bg-card px-2.5 text-[13px] whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none md:flex"
       >
         <Search className="size-4 shrink-0" />
-        <span className="truncate">Przejdź do widoku…</span>
+        <span className="truncate">Szukaj spółki lub widoku…</span>
         <kbd className="ml-auto rounded-[4px] border bg-muted px-1.5 font-mono text-[11px]">{shortcutLabel('k')}</kbd>
       </button>
 
       <CommandDialog
         open={isOpen}
-        onOpenChange={setIsOpen}
-        title="Przejdź do widoku"
-        description="Przejdź do widoku aplikacji"
+        onOpenChange={changeOpen}
+        title="Szukaj"
+        description="Szukaj spółki po tickerze lub nazwie albo przejdź do widoku aplikacji"
       >
         <Command>
-          <CommandInput placeholder="Przejdź do widoku…" />
+          <CommandInput placeholder="Szukaj spółki lub widoku…" value={query} onValueChange={setQuery} />
           <CommandList>
             <CommandEmpty>Brak wyników.</CommandEmpty>
+            {query.trim() && <CompanyResults onSelect={openDestination} />}
             <CommandGroup heading="Przejdź do">
               {DESTINATIONS.map((x) => (
                 <CommandItem

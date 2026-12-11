@@ -10,13 +10,13 @@ export const SCREENER_PRESETS: ScreenerPreset[] = [
     label: 'Tanie i rentowne',
     filters: {
       ...NO_FILTERS,
-      ranges: { priceToEarnings: { min: '', max: '10' }, returnOnEquity: { min: '15', max: '' } },
+      ranges: { priceToEarnings: { min: '3', max: '10' }, returnOnEquity: { min: '15', max: '' } },
     },
     sorting: [{ id: 'priceToEarnings', desc: false }],
   },
   {
     label: 'Dywidendowe',
-    filters: { ...NO_FILTERS, ranges: { dividendYield: { min: '5', max: '' } } },
+    filters: { ...NO_FILTERS, ranges: { dividendYield: { min: '5', max: '15' } } },
     sorting: [{ id: 'dividendYield', desc: true }],
   },
   {

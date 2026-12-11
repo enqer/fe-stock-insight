@@ -1,5 +1,6 @@
 import type { SortingState } from '@tanstack/react-table'
 
+import { SCREENER_GATE_PARAM, SCREENER_PASSING_GATE } from '@/shared/config/screenerLinks'
 import { SCREENER_GROUPS, SCREENER_METRICS, type ScreenerGroup } from '../config/screenerMetrics'
 import type { ScreenerFilters } from './screenerFilter'
 import { ALL_SECTORS } from './sectorFilter'
@@ -9,7 +10,6 @@ export type ScreenerUrlState = { filters: ScreenerFilters; view: ScreenerGroup; 
 export const DEFAULT_SORTING: SortingState = [{ id: 'marketCap', desc: true }]
 
 const DEFAULT_VIEW = SCREENER_GROUPS[0]
-const PASSING_GATE_PARAM = 'passing'
 const ONLY_WATCHED_PARAM = '1'
 const DESCENDING_PREFIX = '-'
 
@@ -30,7 +30,7 @@ export function screenerUrlStateFrom(params: URLSearchParams): ScreenerUrlState 
   return {
     filters: {
       sector: params.get('sector') ?? ALL_SECTORS,
-      onlyPassingGate: params.get('gate') === PASSING_GATE_PARAM,
+      onlyPassingGate: params.get(SCREENER_GATE_PARAM) === SCREENER_PASSING_GATE,
       onlyWatched: params.get('watched') === ONLY_WATCHED_PARAM,
       ranges: Object.fromEntries(
         SCREENER_METRICS.map(({ key }) => [
@@ -51,7 +51,7 @@ export function screenerSearchParams({ filters, view, sorting, search }: Screene
   if (search) params.set('q', search)
   if (sortingText(sorting) !== sortingText(DEFAULT_SORTING)) params.set('sort', sortingText(sorting))
   if (filters.sector !== ALL_SECTORS) params.set('sector', filters.sector)
-  if (filters.onlyPassingGate) params.set('gate', PASSING_GATE_PARAM)
+  if (filters.onlyPassingGate) params.set(SCREENER_GATE_PARAM, SCREENER_PASSING_GATE)
   if (filters.onlyWatched) params.set('watched', ONLY_WATCHED_PARAM)
   for (const { key } of SCREENER_METRICS) {
     const range = filters.ranges[key]

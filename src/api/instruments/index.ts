@@ -2,6 +2,8 @@ import { get } from '../client'
 import type {
   Company,
   Instrument,
+  InstrumentAssessment,
+  InstrumentFundamentals,
   InstrumentValuation,
   PricePoint,
   QuarterlyStatement,
@@ -33,4 +35,12 @@ export function fetchInstrumentValuation(
 ) {
   const query = multiple ? `?multiple=${multiple}` : ''
   return get<InstrumentValuation>(`${instrumentPath(ticker)}/valuation${query}`, signal)
+}
+
+export function fetchInstrumentAssessment(ticker: string, signal?: AbortSignal) {
+  return get<InstrumentAssessment>(`${instrumentPath(ticker)}/assessment`, signal)
+}
+
+export function fetchInstrumentFundamentals(ticker: string, signal?: AbortSignal) {
+  return get<InstrumentFundamentals>(`${instrumentPath(ticker)}/fundamentals`, signal)
 }

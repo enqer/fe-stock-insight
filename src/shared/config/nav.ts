@@ -3,7 +3,6 @@ import {
   Briefcase,
   Building2,
   CreditCard,
-  HelpCircle,
   Landmark,
   LayoutDashboard,
   Settings,
@@ -47,7 +46,6 @@ export const NAV_GROUPS: NavGroup[] = [
           { title: 'Lista spółek', path: paths.instruments.list },
           { title: 'Obserwowane', path: paths.instruments.watchlist },
           { title: 'Screener', path: paths.instruments.screener },
-          { title: 'Kalendarz wyników', path: paths.instruments.earningsCalendar },
         ],
       },
       {
@@ -62,7 +60,6 @@ export const NAV_GROUPS: NavGroup[] = [
         icon: Target,
         children: [
           { title: 'Skład i wagi', path: paths.modelPortfolio.composition },
-          { title: 'Sygnały', path: paths.modelPortfolio.signals },
           { title: 'Historia rebalansów', path: paths.modelPortfolio.rebalances },
           { title: 'Backtest', path: paths.modelPortfolio.backtest },
           { title: 'Metodyka', path: paths.modelPortfolio.methodology },
@@ -75,7 +72,6 @@ export const NAV_GROUPS: NavGroup[] = [
         children: [
           { title: 'Gospodarka', path: paths.macro.economy },
           { title: 'Waluty', path: paths.macro.currencies },
-          { title: 'Surowce', path: paths.macro.commodities },
         ],
       },
     ],
@@ -102,8 +98,6 @@ export function withPortfolios(groups: NavGroup[], portfolios: PortfolioSummary[
     ),
   }))
 }
-
-export const HELP_ITEM: NavItem = { title: 'Pomoc i metodyka', path: paths.help, icon: HelpCircle }
 
 export const ACCOUNT_ITEMS: NavItem[] = [
   { title: 'Profil', path: paths.account.profile, icon: User },

@@ -3,9 +3,9 @@ import { useState } from 'react'
 import { PageHeader } from '@/shared/components/PageHeader'
 import { DataTable } from '@/shared/components/data-table'
 import { Skeleton } from '@/shared/components/ui/skeleton'
+import { useMacroIndicators } from '@/shared/hooks/useMacroIndicators'
 import { MacroIndicatorCard } from '../components/MacroIndicatorCard'
 import { macroIndicatorColumns } from '../components/macroIndicatorColumns'
-import { useMacroIndicators } from '../hooks/useMacroIndicators'
 
 const DEFAULT_INDICATOR_CODE = 'CPIY'
 

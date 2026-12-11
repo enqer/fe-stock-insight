@@ -8,6 +8,8 @@ import { PriceCard } from '@/shared/components/PriceCard'
 import { WatchButton } from '@/shared/components/WatchButton'
 import { Alert, AlertDescription, AlertTitle } from '@/shared/components/ui/alert'
 import { Skeleton } from '@/shared/components/ui/skeleton'
+import { AssessmentCard } from '../components/AssessmentCard'
+import { DataWarnings } from '../components/DataWarnings'
 import { InstrumentStats } from '../components/InstrumentStats'
 import { StatementsSection } from '../components/StatementsSection'
 import { ValuationCard } from '../components/ValuationCard'
@@ -45,7 +47,9 @@ export function InstrumentPage() {
           .join(' · ')}
         actions={instrument.kind === 'Stock' && <WatchButton ticker={instrument.ticker} />}
       />
+      {instrument.kind === 'Stock' && <DataWarnings ticker={instrument.ticker} />}
       <InstrumentStats instrument={instrument} />
+      {instrument.financialProfile && <AssessmentCard key={instrument.ticker} ticker={instrument.ticker} />}
       <div className={cn('mb-4 grid gap-4', instrument.financialProfile && 'xl:grid-cols-2')}>
         <PriceCard ticker={instrument.ticker} title="Kurs" description="Kursy dzienne zamknięcia" />
         {instrument.financialProfile && <ValuationCard key={instrument.ticker} ticker={instrument.ticker} />}

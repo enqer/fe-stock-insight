@@ -5,14 +5,9 @@ import { createDataTableColumnHelper } from '@/shared/components/data-table'
 import { TickerLink } from '@/shared/components/TickerLink'
 import { Badge } from '@/shared/components/ui/badge'
 import { WatchButton } from '@/shared/components/WatchButton'
+import { GATE_REASON_DESCRIPTION, GATE_REASON_LABEL, OUTSIDE_MODEL_DESCRIPTION } from '@/shared/config/gateReasons'
 import { displayedDirection, formatNumber, formatSigned } from '@/shared/lib/format'
-import {
-  GATE_REASON_DESCRIPTION,
-  GATE_REASON_LABEL,
-  OUTSIDE_MODEL_DESCRIPTION,
-  SCREENER_METRICS,
-  type ScreenerGroup,
-} from '../config/screenerMetrics'
+import { SCREENER_METRICS, type ScreenerGroup } from '../config/screenerMetrics'
 import { isRangeSet, type MetricRanges } from '../utils/screenerFilter'
 import { Hint } from './Hint'
 

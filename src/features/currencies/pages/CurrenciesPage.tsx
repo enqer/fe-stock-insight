@@ -4,9 +4,9 @@ import { PageHeader } from '@/shared/components/PageHeader'
 import { PriceCard } from '@/shared/components/PriceCard'
 import { DataTable } from '@/shared/components/data-table'
 import { Skeleton } from '@/shared/components/ui/skeleton'
+import { useCurrencies } from '@/shared/hooks/useCurrencies'
 import { formatCapitalized, formatRate } from '@/shared/lib/format'
 import { currencyColumns } from '../components/currencyColumns'
-import { useCurrencies } from '../hooks/useCurrencies'
 
 const DEFAULT_CURRENCY_CODE = 'EUR'
 

@@ -3,7 +3,7 @@ import { createDataTableColumnHelper } from '@/shared/components/data-table'
 import { Sparkline } from '@/shared/components/Sparkline'
 import { Badge } from '@/shared/components/ui/badge'
 import { formatMonthYear, orDash, formatSignedUpToTwoDecimals } from '@/shared/lib/format'
-import { formatMacroValue } from '../utils/formatMacroValue'
+import { formatMacroValue } from '@/shared/lib/formatMacroValue'
 
 const CHANGE_SUFFIX: Record<MacroUnit, string> = { Percent: ' pp', PercentagePoint: ' pp', Index: ' pkt' }
 

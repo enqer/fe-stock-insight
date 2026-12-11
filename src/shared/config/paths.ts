@@ -27,7 +27,6 @@ export const paths = {
     currencies: '/macro/currencies',
     commodities: '/macro/commodities',
   },
-  help: '/help',
   account: {
     root: '/account',
     profile: '/account/profile',

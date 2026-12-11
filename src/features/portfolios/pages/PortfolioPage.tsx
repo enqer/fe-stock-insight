@@ -9,11 +9,12 @@ import { DataTable } from '@/shared/components/data-table'
 import { Alert, AlertDescription, AlertTitle } from '@/shared/components/ui/alert'
 import { Skeleton } from '@/shared/components/ui/skeleton'
 import { paths } from '@/shared/config/paths'
+import { useScreenerVerdicts } from '@/shared/hooks/useScreenerVerdicts'
 import { formatDateLong } from '@/shared/lib/format'
 import { CashFlowDialog } from '../components/CashFlowDialog'
 import { PortfolioMenu } from '../components/PortfolioMenu'
 import { PortfolioStats } from '../components/PortfolioStats'
-import { positionColumns } from '../components/positionColumns'
+import { positionColumns, type PositionRow } from '../components/positionColumns'
 import { TRANSACTION_KIND, transactionColumns } from '../components/transactionColumns'
 import { TradeDialog } from '../components/TradeDialog'
 import { useDeleteTransaction } from '../hooks/useDeleteTransaction'
@@ -26,6 +27,7 @@ export function PortfolioPage() {
   const navigate = useNavigate()
   const { data: portfolio, isPending, error } = usePortfolio(portfolioId)
   const { mutate: deleteTransactionById } = useDeleteTransaction(portfolioId)
+  const { data: verdicts } = useScreenerVerdicts()
 
   const columns = useMemo(
     () =>
@@ -78,7 +80,12 @@ export function PortfolioPage() {
       <h2 className={sectionTitleClass}>Pozycje</h2>
       <div className="mb-6">
         <DataTable
-          data={portfolio.positions.map((x) => ({ ...x, id: x.instrumentId }))}
+          data={portfolio.positions.map((x): PositionRow => ({
+            ...x,
+            id: x.instrumentId,
+            shareOfPortfolio: x.value !== null && portfolio.value ? x.value / portfolio.value : null,
+            verdict: verdicts && (verdicts.find((y) => y.ticker === x.ticker) ?? null),
+          }))}
           columns={positionColumns}
           isLoading={false}
           emptyMessage="Portfel nie ma jeszcze żadnych akcji."
